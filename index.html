@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Applied Specialized Translation (2) - Workspace Laboratory</title>
+    <style>
+        :root {
+            --bg-main: #0a0e17;
+            --bg-card: #141b27;
+            --accent-purple: #635bff;
+            --accent-green: #10b981;
+            --text-white: #f8fafc;
+            --text-gray: #94a3b8;
+            --border-color: #202b3d;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-white);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* Top Nav & Projector Button */
+        .header-nav {
+            background-color: rgba(20, 27, 39, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-title {
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            font-size: 1.1rem;
+            background: linear-gradient(to right, #fff, var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .fullscreen-btn {
+            background-color: var(--accent-purple);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .fullscreen-btn:hover { opacity: 0.9; }
+
+        /* Welcome Title Landing Space */
+        .welcome-hero {
+            max-width: 850px;
+            margin: 50px auto 30px auto;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .academic-badge {
+            background: rgba(99, 91, 255, 0.15);
+            border: 1px solid var(--accent-purple);
+            color: #c7d2fe;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        h1 { font-size: 2.5rem; font-weight: 900; margin: 20px 0 5px 0; }
+        .subtitle { font-size: 1.1rem; color: var(--text-gray); margin-bottom: 40px; }
+
+        /* Exercise Layout Structure */
+        .container {
+            max-width: 850px;
+            margin: 0 auto 80px auto;
+            padding: 0 20px;
+        }
+
+        .exercise-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 35px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+        }
+
+        .author-tag {
+            font-size: 0.75rem;
+            color: var(--accent-purple);
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        h2 { margin: 5px 0 15px 0; font-size: 1.4rem; }
+
+        .source-segment {
+            background: #0a0e17;
+            border-left: 4px solid var(--accent-purple);
+            padding: 18px;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            color: #e2e8f0;
+            margin-bottom: 18px;
+        }
+
+        label { display: block; font-weight: 600; margin-bottom: 8px; color: var(--text-gray); font-size: 0.9rem; }
+        
+        textarea {
+            width: 100%;
+            background-color: #0a0e17;
+            border: 1px solid var(--border-color);
+            color: white;
+            padding: 14px;
+            font-size: 1.05rem;
+            border-radius: 6px;
+            box-sizing: border-box;
+            resize: vertical;
+            font-family: inherit;
+            margin-bottom: 15px;
+        }
+        textarea:focus { border-color: var(--accent-purple); outline: none; }
+
+        .analyze-btn {
+            background-color: #ffffff;
+            color: #0a0e17;
+            border: none;
+            padding: 11px 24px;
+            border-radius: 5px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .analyze-btn:hover { background-color: #cbd5e1; }
+
+        /* Dynamic Feedback Output Display */
+        .feedback-display {
+            margin-top: 20px;
+            background: #0a0e17;
+            border: 1px dashed var(--border-color);
+            border-radius: 6px;
+            padding: 20px;
+            display: none; /* Controlled by Javascript */
+        }
+
+        .feedback-title {
+            font-weight: 800;
+            font-size: 1rem;
+            margin-bottom: 12px;
+            color: var(--accent-green);
+        }
+
+        .output-row {
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+        .output-label { font-weight: 700; color: var(--accent-purple); margin-right: 5px; }
+    </style>
+</head>
+<body>
+
+    <div class="header-nav">
+        <div class="logo-title">TDC // COMPARATIVE LOCALIZATION WORKBENCH</div>
+        <button class="fullscreen-btn" onclick="toggleFullscreen()">🖥️ Projector Fullscreen</button>
+    </div>
+
+    <div class="welcome-hero">
+        <span class="academic-badge">Applied Specialized Translation (2)</span>
+        <h1>Comparative Shift Diagnostics</h1>
+        <div class="subtitle">Supervised by Prof. Ahmed Mansour</div>
+    </div>
+
+    <div class="container">
+
+        <div class="exercise-box">
+            <span class="author-tag">Exercise 1 // Elouardi Samia Module</span>
+            <h2>Lexical Absence & Conceptual Mapping</h2>
+            <div class="source-segment">"He watched his competitor's public ruin with an unyielding feeling of Schadenfreude."</div>
+            <label>Type your Arabic translation here:</label>
+            <textarea id="box-ex1" rows="2" placeholder="أدخل ترجمتك للنص هنا..."></textarea>
+            <button class="analyze-btn" onclick="runDiagnostics1()">Check Structural Changes</button>
+            
+            <div class="feedback-display" id="panel-ex1">
+                <div class="feedback-title">📊 Evaluated Translation Profile</div>
+                <div class="output-row"><span class="output-label">Your Submitted Text:</span> <span id="txt-1" style="color:#fff;"></span></div>
+                <div class="output-row"><span class="output-label">Detected Changes:</span> <span id="chg-1"></span></div>
+                <div class="output-row"><span class="output-label">Applied Strategy Framework:</span> <span id="str-1"></span></div>
+            </div>
+        </div>
+
+        <div class="exercise-box">
+            <span class="author-tag">Exercise 2 // Samah Dkhissi Module</span>
+            <h2>Ideological Contours & Cultural Fixed Expressions</h2>
+            <div class="source-segment">"The child concluded the religious recitation by saying, 'May God Almighty speak the truth.'"</div>
+            <label>Type your Arabic translation here:</label>
+            <textarea id="box-ex2" rows="2" placeholder="أدخل ترجمتك للنص هنا..."></textarea>
+            <button class="analyze-btn" onclick="runDiagnostics2()">Check Structural Changes</button>
+            
+            <div class="feedback-display" id="panel-ex2">
+                <div class="feedback-title">📊 Evaluated Translation Profile</div>
+                <div class="output-row"><span class="output-label">Your Submitted Text:</span> <span id="txt-2" style="color:#fff;"></span></div>
+                <div class="output-row"><span class="output-label">Detected Changes:</span> <span id="chg-2"></span></div>
+                <div class="output-row"><span class="output-label">Applied Strategy Framework:</span> <span id="str-2"></span></div>
+            </div>
+        </div>
+
+        <div class="exercise-box">
+            <span class="author-tag">Exercise 3 // Hammou Inass Module</span>
+            <h2>Literary Color Nuance & Semantic Fracture</h2>
+            <div class="source-segment">"The window panes were crimson—a deep blood color that cast a scarlet glare."</div>
+            <label>Type your Arabic translation here:</label>
+            <textarea id="box-ex3" rows="2" placeholder="أدخل ترجمتك للنص هنا..."></textarea>
+            <button class="analyze-btn" onclick="runDiagnostics3()">Check Structural Changes</button>
+            
+            <div class="feedback-display" id="panel-ex3">
+                <div class="feedback-title">📊 Evaluated Translation Profile</div>
+                <div class="output-row"><span class="output-label">Your Submitted Text:</span> <span id="txt-3" style="color:#fff;"></span></div>
+                <div class="output-row"><span class="output-label">Detected Changes:</span> <span id="chg-3"></span></div>
+                <div class="output-row"><span class="output-label">Applied Strategy Framework:</span> <span id="str-3"></span></div>
+            </div>
+        </div>
+
+        <div class="exercise-box">
+            <span class="author-tag">Exercise 4 // Charaf Firarhe Module</span>
+            <h2>Pragmatic Honorifics & Digital Display Constraints</h2>
+            <div class="source-segment">"Addressing the Magistrate: Your Excellency, your demands are met."</div>
+            <label>Type your Arabic translation here (Must be under 30 characters for layout spacing):</label>
+            <textarea id="box-ex4" rows="2" placeholder="أدخل ترجمتك للنص هنا..."></textarea>
+            <button class="analyze-btn" onclick="runDiagnostics4()">Check Structural Changes</button>
+            
+            <div class="feedback-display" id="panel-ex4">
+                <div class="feedback-title">📊 Evaluated Translation Profile</div>
+                <div class="output-row"><span class="output-label">Your Submitted Text:</span> <span id="txt-4" style="color:#fff;"></span></div>
+                <div class="output-row"><span class="output-label">Detected Changes:</span> <span id="chg-4"></span></div>
+                <div class="output-row"><span class="output-label">Applied Strategy Framework:</span> <span id="str-4"></span></div>
+            </div>
+        </div>
+
+        <div class="exercise-box">
+            <span class="author-tag">Exercise 5 // Synthesis Lab Challenge</span>
+            <h2>Transmedia Synthesis Boundary Challenge</h2>
+            <div class="source-segment">"The Grand Duke stepped into the crimson light, smiling with unbothered serendipity."</div>
+            <label>Type your Arabic translation here:</label>
+            <textarea id="box-ex5" rows="2" placeholder="أدخل ترجمتك للنص هنا..."></textarea>
+            <button class="analyze-btn" onclick="runDiagnostics5()">Check Structural Changes</button>
+            
+            <div class="feedback-display" id="panel-ex5">
+                <div class="feedback-title">📊 Evaluated Translation Profile</div>
+                <div class="output-row"><span class="output-label">Your Submitted Text:</span> <span id="txt-5" style="color:#fff;"></span></div>
+                <div class="output-row"><span class="output-label">Detected Changes:</span> <span id="chg-5"></span></div>
+                <div class="output-row"><span class="output-label">Applied Strategy Framework:</span> <span id="str-5"></span></div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(err => {
+                    alert(`Error: ${err.message}`);
+                });
+            } else {
+                document.exitFullscreen();
+            }
+        }
+
+        function runDiagnostics1() {
+            const input = document.getElementById('box-ex1').value.trim();
+            if(!input) return alert("Please input your translation before checking.");
+            
+            let chg = input.includes("شماتة") || input.includes("الشماتة") 
+                ? "Converted the complex single-word emotional gap 'Schadenfreude' into its true functional conceptual phrase variant in Arabic." 
+                : "Kept a generic literal structural substitution for the emotional term.";
+            let strat = "<strong>Functional Equivalence / Descriptive Paraphrasing</strong> (Elouardi Samia Framework). This choice bridges a linguistic lacuna by prioritizing the psychological meaning over an exact word-for-word pattern match.";
+            
+            showPanel(1, input, chg, strat);
+        }
+
+        function runDiagnostics2() {
+            const input = document.getElementById('box-ex2').value.trim();
+            if(!input) return alert("Please input your translation before checking.");
+            
+            let chg = input.includes("صدق الله العظيم")
+                ? "Restored the literal English phrase 'May God Almighty speak the truth' back into its native, fixed Islamic religious collocation unit."
+                : "Localized the religious expression into a secular target-culture text string description.";
+            let strat = input.includes("صدق الله العظيم")
+                ? "<strong>Foreignization / Cultural Preservation</strong> (Samah Dkhissi Framework). You protected source-text authenticity by maintaining theological specificity, expecting the reader to adapt to the original cultural environment."
+                : "<strong>Domestication / Substitution</strong> (Samah Dkhissi Framework). You prioritized target reader comfort by smoothing away ideological differences into standard prose.";
+            
+            showPanel(2, input, chg, strat);
+        }
+
+        function runDiagnostics3() {
+            const input = document.getElementById('box-ex3').value.trim();
+            if(!input) return alert("Please input your translation before checking.");
+            
+            let chg = (input.includes("دم") || input.includes("قاني"))
+                ? "Elevated baseline color parameters into an allegorical descriptor layer that emphasizes thematic dread."
+                : "Mapped color wavelengths directly into objective physical vocabulary terms (e.g., أحمر / قرمزي).";
+            let strat = "<strong>Semantic Fracture Optimization</strong> (Hammou Inass Framework). Literary color terms split apart from simple definitions; recognizing the stylistic color tone preserves the artistic weight of the source text.";
+            
+            showPanel(3, input, chg, strat);
+        }
+
+        function runDiagnostics4() {
+            const input = document.getElementById('box-ex4').value.trim();
+            if(!input) return alert("Please input your translation before checking.");
+            
+            let chg = `Calculated layout length at <strong>${input.length} characters</strong>. `;
+            let strat = "";
+            if(input.length <= 30) {
+                chg += "The string successfully remains inside the structural interface box threshold.";
+                strat = "<strong>Pragmatic UI Compensation</strong> (Charaf Firarhe Framework). You adapted interpersonal honorific constraints to match digital UI limitations, ensuring title data doesn't clip out of context.";
+            } else {
+                chg += "The string is too long and risks overflowing its digital UI bounding parameters.";
+                strat = "<strong>Uncompensated Systemic Layout Conflict</strong> (Charaf Firarhe Framework). While linguistically correct, digital media localization requires text brevity adjustments to remain usable.";
+            }
+            
+            showPanel(4, input, chg, strat);
+        }
+
+        function runDiagnostics5() {
+            const input = document.getElementById('box-ex5').value.trim();
+            if(!input) return alert("Please input your translation before checking.");
+            
+            let chg = "Evaluated multiple intersecting elements: high-status honorific titles, localized symbolic colors, and an absolute conceptual lexical gap ('serendipity').";
+            let strat = "<strong>Multi-Vector Transmedia Synthesis</strong>. This response balances overlapping constraints by combining color relativity rules with specific structural honorific requirements for digital space layout limitations.";
+            
+            showPanel(5, input, chg, strat);
+        }
+
+        function showPanel(num, text, change, strategy) {
+            document.getElementById(`txt-${num}`).innerText = text;
+            document.getElementById(`chg-${num}`).innerHTML = change;
+            document.getElementById(`str-${num}`).innerHTML = strategy;
+            document.getElementById(`panel-${num}`).style.display = "block";
+        }
+    </script>
+</body>
+</html>
